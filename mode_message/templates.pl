@@ -125,6 +125,7 @@ var markup_descriptions={
 </script>
 <script type="text/javascript" src="<const expand_filename(JS_FILE)>"></script>
 <script type="text/javascript">require_script_version("3.a");</script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 </head>
 };
 
@@ -132,6 +133,7 @@ var markup_descriptions={
 
 use constant GLOBAL_FOOT_INCLUDE => include(INCLUDE_DIR."footer.html").q{
 </body></html>
+
 };
 
 
@@ -154,7 +156,7 @@ use constant POSTING_FORM_TEMPLATE => compile_template(q{
 		<if FORCED_ANON><input type="hidden" name="field_a" /></if>
  		<input type="text" name="field_b" size="19" maxlength="<const MAX_FIELD_LENGTH>" />
 		<if $thread><input type="submit" value="<const S_REPLY>" /></if>
-		<if SPAM_TRAP><div style="display:none"><const S_SPAMTRAP><input type="text" name="name" size="19" autocomplete="off" /><input type="text" name="link" size="19" autocomplete="off" /></div></if>
+		<if SPAM_TRAP><div style="display:none"><const S_SPAMTRAP><input type="text" name="name" size="19" /><input type="text" name="link" size="19" /></div></if>
 		<small><a href="javascript:show('options<var $thread>')"><const S_MOREOPTS></a></small>
 	</td>
 </tr>
@@ -200,11 +202,11 @@ use constant MAIN_PAGE_TEMPLATE => compile_template( GLOBAL_HEAD_INCLUDE.q{
 
 <div id="titlebox" class="outerbox"><div class="innerbox">
 
+<if SHOWTITLEIMG==1><div id="titleimagediv" style="text-align:center"><img id="titleimage" src="<var expand_filename(TITLEIMG)>" alt="<const TITLE>" title="is this real life" /></div></if>
 <h1>
-<if SHOWTITLEIMG==1><img src="<var expand_filename(TITLEIMG)>" alt="<const TITLE>" /></if>
 <if SHOWTITLEIMG==2><img src="<var expand_filename(TITLEIMG)>" onclick="this.src=this.src;" alt="<const TITLE>" /></if>
 <if SHOWTITLEIMG and SHOWTITLETXT><br /></if>
-<if SHOWTITLETXT><const TITLE></if>
+<if SHOWTITLETXT><span id="boardtitle"><const TITLE></span></if>
 </h1>
 
 <div class="threadnavigation">
@@ -253,7 +255,7 @@ use constant MAIN_PAGE_TEMPLATE => compile_template( GLOBAL_HEAD_INCLUDE.q{
 <div id="posts">
 
 <loop $threads>
-	<a name="<var $num>"></a>
+	<a name="<var $num>"></a><hr class="threadsep" style="display:none" />
 	<if $permasage><div class="sagethread"></if>
 	<if !$permasage><div class="thread"></if>
 	<h2><a href="<var $self>/<var $thread>/l50" rel="nofollow"><var $title>
@@ -308,7 +310,7 @@ use constant MAIN_PAGE_TEMPLATE => compile_template( GLOBAL_HEAD_INCLUDE.q{
 
 	</div>
 </loop>
-
+<hr class="threadsep" style="display:none" />
 </div>
 
 <a name="newthread"></a>
@@ -339,6 +341,14 @@ use constant THREAD_HEAD_TEMPLATE => compile_template( GLOBAL_HEAD_INCLUDE.q{
 
 }.include(INCLUDE_DIR."header.html").q{
 
+<div id="titlebox" class="outerbox"><div class="innerbox">
+
+<h1>
+<if SHOWTITLETXT><span id="boardtitle"><const TITLE></span></if>
+</h1>
+
+</div></div>
+
 <div id="navigation">
 <strong><const S_NAVIGATION></strong>
 <a href="<const expand_filename(HTML_SELF)>"><const S_RETURN></a>
@@ -349,6 +359,8 @@ use constant THREAD_HEAD_TEMPLATE => compile_template( GLOBAL_HEAD_INCLUDE.q{
 </loop>
 <a href="<var $self>/<var $thread>/l50" rel="nofollow"><const S_LAST50></a>
 </div>
+
+<hr class="threadsep-threadpagetop" style="display:none" />
 
 <div id="posts">
 
@@ -397,6 +409,8 @@ use constant THREAD_FOOT_TEMPLATE => compile_template( q{
 
 </div>
 </div>
+
+<hr class="threadsep-threadpagebottom" style="display:none" />
 
 }.GLOBAL_FOOT_INCLUDE);
 
