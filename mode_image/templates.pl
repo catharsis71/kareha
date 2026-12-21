@@ -132,6 +132,7 @@ form { margin-bottom: 0px }
 use constant NORMAL_FOOT_INCLUDE => include(INCLUDE_DIR."footer.html").q{
 
 </body></html>
+
 };
 
 use constant MAIN_PAGE_TEMPLATE => compile_template(NORMAL_HEAD_INCLUDE.q{
