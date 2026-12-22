@@ -1,3 +1,5 @@
+use strict;
+use warnings;
 print <<END
 Content-Type: text/html
 
